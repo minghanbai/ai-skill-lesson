@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>把一次次的修正，變成 AI 下次會照做的規則</title><style>
+@page{size:1280px 720px;margin:0}*{box-sizing:border-box}body{margin:0;background:#fff;color:#2a1a20;font:400 29px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+section{width:1280px;height:720px;padding:56px 72px;position:relative;overflow:hidden;break-after:page;background:#fbf6f1}
+h1{font-size:60px;line-height:1.28;margin:0;font-weight:800}h2{font-size:47px;line-height:1.3;margin:0 0 34px;font-weight:800}p{margin:0 0 16px}img{display:block;max-width:100%}
+.dark{background:#3a1f2a;color:#fbf0e6}.dim{color:#7b6169}.dark .dim{color:#d9bfb4}.hot{color:#b8431c}.dark .hot{color:#ff9a5c}
+.row{display:flex;gap:28px}.row>*{flex:1;min-width:0}.cap{font-size:23px;margin-top:10px}.big{font-size:38px;line-height:1.5}
+.quote{font-size:38px;line-height:1.5;border-left:8px solid #d9582b;padding-left:24px;margin:0 0 24px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:15px 16px 13px 0;border-bottom:2px solid #e3d3c8;vertical-align:top}th{color:#7b6169;font-weight:600;font-size:22px}
+pre{font:400 22px/1.6 Consolas,"Noto Sans TC","Microsoft JhengHei",monospace;background:#3a1f2a;color:#fbf0e6;padding:22px 26px;border-radius:10px;margin:0;white-space:pre-wrap}
+ol,ul{margin:0;padding-left:1.3em}li{margin-bottom:14px}.n{position:absolute;right:36px;bottom:24px;font-size:17px;color:#a08a86}
+.step{background:#f1e3d8;border-radius:10px;padding:20px 18px;font-size:23px}.step b{display:block;font-size:28px;margin-bottom:6px;color:#b8431c}
+</style></head><body>
+<section class="dark" style="padding:0"><img src="../img/stage-3-now.jpg" style="width:1280px;height:720px;object-fit:cover;opacity:.38"><div style="position:absolute;left:72px;top:190px;width:1000px"><h1>把一次次的修正，<br>變成 AI 下次會照做的規則</h1><p class="big" style="margin-top:28px">用一款開發中的遊戲，看 AI 技能（skill）怎麼長出來</p></div></section>
+
+<section><h2>同一個礦坑，從一張圖走到可以玩</h2><div class="row"><div><img src="../img/stage-1-concept.jpg"><p class="cap"><b>1　概念圖</b><br>AI 產圖，決定氣氛和要有什麼</p></div><div><img src="../img/stage-2-greybox.jpg"><p class="cap"><b>2　灰盒</b><br>只用方塊，先確定好不好玩</p></div><div><img src="../img/stage-3-now.jpg"><p class="cap"><b>3　現在的版本</b><br>換上正式模型和光線，仍在修改</p></div></div><p class="big" style="margin-top:26px">現場示範：打開 <b>play.html</b>，切換灰盒和現在的版本。</p></section>
+
+<section><h2>AI 做得很快，但方向是人決定的</h2><div class="row"><div><p class="hot big"><b>人負責</b></p><ul><li>說出想要什麼、不要什麼</li><li>看成品，指出哪裡怪</li><li>在幾個版本之間做決定</li><li>決定什麼時候算完成</li></ul></div><div><p class="hot big"><b>AI 負責</b></p><ul><li>寫程式、建模型、產圖</li><li>一次做出好幾個版本給人比較</li><li>寫檢查工具，自己先檢查</li><li>把決定記下來，下次照做</li></ul></div></div><p class="big" style="margin-top:24px">今天談的是最後一項：<b>怎麼讓它下次照做。</b></p></section>
+
+<section class="dark"><h2>問題：這次教會了，下次又忘了</h2><p class="big">AI 的每次對話都從頭開始。<br>你昨天糾正過的事，今天的新對話並不知道。</p><p class="big" style="margin-top:36px">只靠提示詞，就得每次重講一遍，<br>而且每次講的都不太一樣。</p><p class="big hot" style="margin-top:36px"><b>解法：把糾正寫成檔案，讓 AI 需要時自己去讀。</b></p></section>
+
+<section><h2>技能就是一個資料夾，裡面是給 AI 看的說明書</h2><div class="row"><pre style="flex:1.05">character-modeling/
+├─ SKILL.md      主說明：流程與規則
+├─ references/   細節，需要時才讀
+│   ├─ anime-face.md
+│   └─ face-topology.md
+└─ scripts/      檢查與製作工具</pre><div><p><b>分三層讀取，不會一次塞滿：</b></p><ol><li>平常只看名稱和一句描述</li><li>任務符合時，才讀 SKILL.md</li><li>做到細節時，才讀參考檔或執行工具</li></ol></div></div><p class="big" style="margin-top:30px">最少只要<b>一個 SKILL.md</b> 就能開始。</p></section>
+
+<section><h2>描述寫得好，AI 才知道什麼時候該用</h2><table><tr><th style="width:130px"></th><th>描述</th><th style="width:380px">結果</th></tr><tr><td><b>太空泛</b></td><td>幫忙做 3D 模型</td><td>什麼都像，也什麼都不像</td></tr><tr><td class="hot"><b>具體</b></td><td>可動角色的布線、權重與匯出檢查。當建立或修改角色模型、<b>修側臉</b>、綁骨時使用。<b>不用於場景模型</b></td><td>知道何時用，也知道何時不要用</td></tr></table><p class="big" style="margin-top:34px">寫三件事：<b>做什麼、什麼時候用、什麼時候不用。</b></p><p class="dim">本專案有兩份設計技能內容重疊，說法還互相衝突。後來寫明「哪件事聽誰的」才解決。</p></section>
+
+<section><h2>不是每件事都要寫成技能</h2><table><tr><th style="width:210px">放在哪裡</th><th>適合放什麼</th><th>本專案的例子</th></tr><tr><td><b>提示詞</b></td><td>只有這一次要的</td><td>「把這顆石頭往左移」</td></tr><tr><td><b>專案規則</b><br><span class="dim">CLAUDE.md</span></td><td>每次都要遵守的</td><td>一律用台灣繁體中文</td></tr><tr><td><b>記憶</b></td><td>使用者的決定與偏好</td><td>主角的噴射器在腰帶上，不是背包</td></tr><tr><td class="hot"><b>技能</b></td><td>會重複做的一種工作</td><td>怎麼做一張動畫風格的臉</td></tr></table></section>
+
+<section class="dark"><h2>技能是這樣長出來的</h2><div class="row" style="gap:14px;margin-top:50px;color:#2a1a20"><div class="step"><b>1 先做</b>不等規則完美，先做出一版</div><div class="step"><b>2 發現</b>人看出哪裡怪</div><div class="step"><b>3 問原因</b>不是「醜」，是為什麼會這樣</div><div class="step"><b>4 寫規則</b>寫進技能，附上理由</div><div class="step"><b>5 重做</b>照新規則再做一次</div><div class="step"><b>6 驗證</b>真的變好才留下</div></div><p class="big" style="margin-top:56px">然後回到第 2 步。<br>這份角色建模技能，6 天內就改了 13 次。</p></section>
+
+<section><h2>案例一：AI 做的臉，哪裡怪？</h2><img src="../img/head-wrong-right.jpg" style="width:1136px"><div class="row" style="margin-top:26px"><p class="quote" style="font-size:27px">「頭頂不應該是北極點一圈一圈的」</p><p class="quote" style="font-size:27px">「眼睛跟嘴巴周邊的網格要一圈一圈的，不能太呆版」</p></div><p class="big">開發者沒有說「重做」，而是說出<b>哪裡不對、應該長怎樣</b>。</p></section>
+
+<section><h2>一句話，怎麼變成一條規則</h2><div class="row"><div><p class="dim">開發者說的</p><p class="quote" style="font-size:28px">「比較多人的建模開頭都是使用方塊而不是圓球，你的南北極點的問題可能是因為用圓球細分」</p></div><div><p class="dim">寫進技能的</p><pre>從方塊開始細分，不從經緯線圓球開始。
+圓球天生有南、北兩個極點，頭頂與下巴會擠成一團。
+〔本專案，使用者指正〕</pre></div></div><p class="big" style="margin-top:32px">好規則有三個部分：<b>怎麼做、為什麼、從哪裡來。</b></p><p>有「為什麼」，AI 遇到沒寫過的情況才推得出來。有「從哪裡來」，以後才知道能不能改。</p></section>
+
+<section><h2>規則有沒有用？丟掉舊模型，從零再做一次</h2><img src="../img/head-before-after.jpg" style="width:1136px"><div class="row cap"><p><b>前期版本</b>：下巴偏大、側臉太平、頭髮成塊</p><p><b>後期版本</b>：口鼻往前、下巴收小、頭髮有層次</p></div><p class="big" style="margin-top:14px">規定<b>只能看設計圖和技能</b>，不准拿舊模型來改。<br>做得出來，才表示規則真的寫清楚了。</p></section>
+
+<section><h2>案例二：岩石要銳利，還是平滑？</h2><div class="row" style="align-items:flex-start"><img src="../img/rock-compare.jpg" style="flex:none;width:700px"><div><table style="font-size:22px"><tr><th>AI 評分（10 分）</th><th>銳利</th><th>平滑</th><th>保留稜線</th></tr><tr><td>玩家</td><td>5.5</td><td>6.5</td><td class="hot"><b>7.5</b></td></tr><tr><td>美術</td><td>5</td><td>5</td><td class="hot"><b>6.5</b></td></tr><tr><td>技術</td><td>5.5</td><td>6</td><td class="hot"><b>8</b></td></tr></table><p style="margin-top:20px;font-size:25px">三個 AI 各自評分，看不到彼此的答案。</p><p style="font-size:25px">都選<b>第三種</b>：大面平順，只留稜線。</p></div></div><p class="cap dim" style="margin-top:14px">評分後又照建議修了崖壁，圖中右欄是修完的版本，沒有重新評分。</p></section>
+
+<section class="dark"><h2>AI 評審只能當參考，決定的是人</h2><p class="big">評審說主角的配件太雜，AI 就把小包換成了別的東西。</p><p class="quote" style="margin-top:28px">「為什麼改掉小包的設計了？<br>不是縮小就好嗎」</p><p class="big">最後定案：<b>小包留著，縮成 80%。</b></p><p class="big hot" style="margin-top:28px"><b>寫進記憶：評審意見和定案衝突時，先問，不要直接改。</b></p></section>
+
+<section><h2>檢查通過，不代表真的沒問題</h2><div class="row"><div><p class="big"><b class="hot">自動檢查也會出錯</b></p><p>改了好幾次關卡，檢查結果的數字卻<b>一個都沒變</b>。</p><p>原因：檢查工具一直在讀舊檔案。</p><p>新規則：先重新輸出再檢查。數字完全沒變時，先懷疑工具。</p></div><div><img src="../img/fail-texture.jpg" style="width:100%"><p class="cap"><b>數字都合格，看起來卻不對</b><br>第一版岩石貼圖的紋路太規律，山壁像是用石塊砌的。這只有看圖才會發現。</p></div></div></section>
+
+<section><h2>這些不要寫進技能</h2><table><tr><th>不要寫</th><th>原因</th></tr><tr><td>只發生過一次的事</td><td>先記在備忘錄，本專案累積三次證據才寫成規則</td></tr><tr><td>「要好看」「要專業」</td><td>AI 沒辦法檢查。改寫成看得出對錯的句子</td></tr><tr><td>AI 本來就會的常識</td><td>浪費篇幅，重要的規則反而被淹沒</td></tr><tr><td>密碼、個人資料、別人的作品</td><td>技能會被分享出去，只放連結和自己的整理</td></tr></table><p class="big" style="margin-top:28px">規則變多時要<b>刪和合併</b>，不能只加不減。</p></section>
+
+<section class="dark"><h2>換你做：12 分鐘寫出第一份技能</h2><ol class="big"><li><b>2 分</b>　選一件常叫 AI 做的事，請它做一次</li><li><b>3 分</b>　找出一個不滿意的地方，寫下<b>原因</b></li><li><b>4 分</b>　填進範本：什麼時候用、步驟、規則、檢查</li><li><b>3 分</b>　開一個<b>新對話</b>，貼上技能，換一個題目再做一次</li></ol><p class="big hot" style="margin-top:30px"><b>同一個毛病沒有再出現，規則就算有用。</b></p><p class="dim">任何聊天 AI 都可以，不必安裝軟體。範本在 skill-template/SKILL.md。</p></section>
+
+<section><h2>帶走三件事</h2><ol style="font-size:36px;line-height:1.5"><li style="margin-bottom:30px"><b>說出原因，不要只說不好看。</b><br><span class="dim" style="font-size:26px">原因才能變成規則。</span></li><li style="margin-bottom:30px"><b>同一件事糾正第二次，就寫下來。</b><br><span class="dim" style="font-size:26px">先寫進備忘錄，確定常發生再寫進技能。</span></li><li><b>用新對話從頭再做一次。</b><br><span class="dim" style="font-size:26px">規則有沒有寫清楚，重做就知道。</span></li></ol></section>
+<script>document.querySelectorAll('section').forEach((s,i)=>{if(i){const n=document.createElement('div');n.className='n';n.textContent=i+1;s.append(n)}
+if([...s.children].some(e=>!e.matches('.n')&&e.getBoundingClientRect().bottom-s.getBoundingClientRect().top>690&&i))document.title+=' 溢出'+(i+1)})</script></body></html>

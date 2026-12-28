@@ -1,0 +1,4 @@
+# 教材要能從 GitHub 直接下載開啟，圖片與 PDF 不走 LFS（下載 ZIP 時 LFS 檔案可能只剩指標）
+*.jpg !filter !diff !merge -text
+*.pdf -text
+play.html -text -diff linguist-generated
