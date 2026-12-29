@@ -8,7 +8,10 @@
 | [play.html](play.html) | 遊戲試玩，下載後用 Chrome 或 Edge 開啟 |
 | [skill-template/SKILL.md](skill-template/SKILL.md) | 課堂練習用的技能範本 |
 | 這一頁 | 講義：每段的重點、講者說明與練習 |
-| [making-of.md](making-of.md) | 開發歷程：這款遊戲怎麼從舊專題走到可以玩，適合課後閱讀 |
+| [making-of.md](making-of.md) | 開發歷程總覽：這款遊戲怎麼從舊專題走到可以玩，適合課後閱讀 |
+| [making-of-story.md](making-of-story.md) | 開發歷程・故事與設定：哪些地方寫得太多或說不通，怎麼改（會透露劇情） |
+| [making-of-gameplay.md](making-of-gameplay.md) | 開發歷程・玩法：操作、能力和關卡怎麼決定 |
+| [making-of-dialogue.md](making-of-dialogue.md) | 開發歷程・來回討論實錄：和 AI 修正畫面與動作的十個回合 |
 
 **下載方式**：在上面點開檔案，按右上角的下載圖示（Download raw file）。要一次全部下載，就按這一頁上方的 Code → Download ZIP，解壓縮後開啟。
 
